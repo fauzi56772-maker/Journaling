@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyJournal – Jurnal Pribadi Modern</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════ HEADER ═══════════════════ -->
+  <header class="header" id="mainHeader">
+    <div class="header-inner">
+
+      <div class="header-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <span class="logo-text">My<strong>Journal</strong></span>
+      </div>
+
+      <div class="header-search">
+        <div class="search-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="globalSearch" placeholder="Cari jurnal..." autocomplete="off" />
+          <button class="search-clear" id="searchClear" onclick="clearSearch()" title="Hapus pencarian">✕</button>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-icon" id="darkToggle" onclick="toggleDarkMode()" title="Toggle dark mode">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+        <button class="btn-primary btn-new-journal" onclick="openNewJournalView()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Tulis Jurnal
+        </button>
+        <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ═══════════════════ LAYOUT WRAPPER ═══════════════════ -->
+  <div class="layout-wrapper">
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav">
+
+        <div class="nav-section-label">MENU</div>
+
+        <a class="nav-item active" data-view="dashboard" onclick="navigateTo('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a class="nav-item" data-view="write" onclick="navigateTo('write')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          <span>Tulis Jurnal</span>
+        </a>
+
+        <a class="nav-item" data-view="history" onclick="navigateTo('history')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          <span>Riwayat Jurnal</span>
+          <span class="nav-badge" id="journalCountBadge">0</span>
+        </a>
+
+        <a class="nav-item" data-view="calendar" onclick="navigateTo('calendar')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>Kalender</span>
+        </a>
+
+        <a class="nav-item" data-view="mood" onclick="navigateTo('mood')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+            <line x1="9" y1="9" x2="9.01" y2="9"/>
+            <line x1="15" y1="9" x2="15.01" y2="9"/>
+          </svg>
+          <span>Mood Tracker</span>
+        </a>
+
+        <div class="nav-section-label">DATA</div>
+
+        <a class="nav-item" onclick="exportTXT()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Export TXT</span>
+        </a>
+
+        <a class="nav-item" onclick="exportJSON()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+          <span>Export JSON</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-info" id="storageInfo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+          <span id="storageText">0 jurnal tersimpan</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══ SIDEBAR OVERLAY (mobile) ═══ -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
+    <main class="main-content" id="mainContent">
+
+      <!-- ════ VIEW: DASHBOARD ════ -->
+      <section class="view active" id="view-dashboard">
+
+        <div class="view-header">
+          <div>
+            <h1 class="greeting" id="greetingText">Halo, selamat datang kembali! 👋</h1>
+            <p class="date-display" id="todayDate"></p>
+          </div>
+          <button class="btn-primary" onclick="navigateTo('write')">
+            + Tulis Jurnal Hari Ini
+          </button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📖</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statTotal">0</span>
+              <span class="stat-label">Total Jurnal</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" id="statMoodIcon">😊</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statMoodText">–</span>
+              <span class="stat-label">Mood Dominan</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statStreak">0</span>
+              <span class="stat-label">Hari Aktif</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statThisWeek">0</span>
+              <span class="stat-label">Jurnal Minggu Ini</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote Card -->
+        <div class="quote-card" id="quoteCard">
+          <div class="quote-content">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28" class="quote-icon">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+            <p class="quote-text" id="quoteText">Loading...</p>
+            <span class="quote-author" id="quoteAuthor"></span>
+          </div>
+          <button class="btn-ghost btn-refresh-quote" onclick="loadRandomQuote()" title="Quote baru">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <polyline points="23 4 23 10 17 10"/>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Recent Journals -->
+        <div class="section-header">
+          <h2 class="section-title">Jurnal Terbaru</h2>
+          <a class="link-all" onclick="navigateTo('history')">Lihat semua →</a>
+        </div>
+        <div class="journal-grid" id="recentJournals">
+          <div class="empty-state" id="dashboardEmpty">
+            <div class="empty-illustration">✍️</div>
+            <h3>Belum ada jurnal</h3>
+            <p>Mulai tulis jurnal pertamamu hari ini!</p>
+            <button class="btn-primary" onclick="navigateTo('write')">Mulai Sekarang</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ════ VIEW: TULIS JURNAL ════ -->
+      <section class="view" id="view-write">
+
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">✍️ Tulis Jurnal</h1>
+            <p class="view-subtitle" id="writeDateDisplay"></p>
+          </div>
+          <div class="draft-indicator" id="draftIndicator">
+            <span class="draft-dot"></span>
+            <span>Draft tersimpan</span>
+          </div>
+        </div>
+
+        <form class="journal-form" id="journalForm" onsubmit="return false;">
+
+          <input type="hidden" id="editJournalId" value="" />
+
+          <div class="form-row">
+            <div class="form-group form-group-full">
+              <label class="form-label" for="journalTitle">Judul Jurnal <span class="required">*</span></label>
+              <input class="form-input" type="text" id="journalTitle" placeholder="Apa yang terjadi hari ini?" maxlength="120" />
+              <span class="char-count" id="titleCount">0/120</span>
+              <span class="form-error" id="titleError"></span>
+            </div>
+          </div>
+
+          <div class="form-row three-col">
+            <div class="form-group">
+              <label class="form-label" for="journalMood">Mood Hari Ini <span class="required">*</span></label>
+              <div class="mood-selector" id="moodSelector">
+                <button type="button" class="mood-btn" data-mood="Senang" title="Senang">😊</button>
+                <button type="button" class="mood-btn" data-mood="Semangat" title="Semangat">🤩</button>
+                <button type="button" class="mood-btn" data-mood="Tenang" title="Tenang">😌</button>
+                <button type="button" class="mood-btn" data-mood="Bingung" title="Bingung">😕</button>
+                <button type="button" class="mood-btn" data-mood="Capek" title="Capek">😩</button>
+                <button type="button" class="mood-btn" data-mood="Sedih" title="Sedih">😢</button>
+                <button type="button" class="mood-btn" data-mood="Marah" title="Marah">😠</button>
+              </div>
+              <input type="hidden" id="journalMood" />
+              <span class="form-error" id="moodError"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="journalWeather">Cuaca Hari Ini</label>
+              <div class="weather-selector" id="weatherSelector">
+                <button type="button" class="weather-btn" data-weather="Cerah" title="Cerah">☀️</button>
+                <button type="button" class="weather-btn" data-weather="Berawan" title="Berawan">⛅</button>
+                <button type="button" class="weather-btn" data-weather="Hujan" title="Hujan">🌧️</button>
+                <button type="button" class="weather-btn" data-weather="Badai" title="Badai">⛈️</button>
+                <button type="button" class="weather-btn" data-weather="Dingin" title="Dingin">❄️</button>
+                <button type="button" class="weather-btn" data-weather="Berangin" title="Berangin">🌬️</button>
+              </div>
+              <input type="hidden" id="journalWeather" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="journalActivity">Aktivitas Utama</label>
+              <input class="form-input" type="text" id="journalActivity" placeholder="Apa yang kamu lakukan?" maxlength="80" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group form-group-full">
+              <label class="form-label" for="journalContent">Isi Jurnal <span class="required">*</span></label>
+              <textarea class="form-textarea" id="journalContent" placeholder="Ceritakan hari-harimu, perasaanmu, apa yang kamu pikirkan...&#10;&#10;Tidak ada yang salah di sini, ini adalah ruangmu. ✨" rows="10"></textarea>
+              <span class="char-count" id="contentCount">0 kata</span>
+              <span class="form-error" id="contentError"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group form-group-full">
+              <label class="form-label" for="journalTarget">🎯 Target Besok</label>
+              <input class="form-input" type="text" id="journalTarget" placeholder="Apa yang ingin kamu capai besok?" maxlength="200" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group form-group-full">
+              <label class="form-label">🏷️ Tag Jurnal</label>
+              <div class="tag-input-wrapper">
+                <div class="tags-container" id="tagsContainer"></div>
+                <input class="tag-input" type="text" id="tagInput" placeholder="Ketik tag lalu Enter (contoh: refleksi, kerja, keluarga)" maxlength="30" />
+              </div>
+              <p class="form-hint">Tekan Enter atau koma untuk menambah tag</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-ghost" onclick="resetForm()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                <polyline points="1 4 1 10 7 10"/>
+                <path d="M3.51 15a9 9 0 1 0 .49-5.33"/>
+              </svg>
+              Reset Form
+            </button>
+            <button type="button" class="btn-primary btn-save" onclick="addJournal()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                <polyline points="17 21 17 13 7 13 7 21"/>
+                <polyline points="7 3 7 8 15 8"/>
+              </svg>
+              <span id="saveBtnText">Simpan Jurnal</span>
+            </button>
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- ════ VIEW: RIWAYAT ════ -->
+      <section class="view" id="view-history">
+
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">📚 Riwayat Jurnal</h1>
+            <p class="view-subtitle" id="historyCount">0 jurnal ditemukan</p>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <select class="filter-select" id="filterMood" onchange="filterJournal()">
+              <option value="">Semua Mood</option>
+              <option value="Senang">😊 Senang</option>
+              <option value="Semangat">🤩 Semangat</option>
+              <option value="Tenang">😌 Tenang</option>
+              <option value="Bingung">😕 Bingung</option>
+              <option value="Capek">😩 Capek</option>
+              <option value="Sedih">😢 Sedih</option>
+              <option value="Marah">😠 Marah</option>
+            </select>
+            <input class="filter-input" type="date" id="filterDate" onchange="filterJournal()" />
+            <input class="filter-input" type="text" id="filterTag" placeholder="Filter tag..." onchange="filterJournal()" />
+            <button class="btn-ghost btn-sm" onclick="clearFilters()">Reset Filter</button>
+          </div>
+          <div class="sort-group">
+            <select class="filter-select" id="sortOrder" onchange="filterJournal()">
+              <option value="newest">Terbaru</option>
+              <option value="oldest">Terlama</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="journal-grid" id="historyGrid">
+          <div class="empty-state">
+            <div class="empty-illustration">📖</div>
+            <h3>Belum ada jurnal</h3>
+            <p>Jurnal yang kamu tulis akan muncul di sini.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ════ VIEW: KALENDER ════ -->
+      <section class="view" id="view-calendar">
+
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">📅 Kalender Journaling</h1>
+            <p class="view-subtitle">Lihat hari-hari aktifmu</p>
+          </div>
+        </div>
+
+        <div class="calendar-wrapper">
+          <div class="calendar-header">
+            <button class="btn-icon" onclick="changeMonth(-1)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <h2 class="calendar-month-title" id="calendarTitle">Juni 2025</h2>
+            <button class="btn-icon" onclick="changeMonth(1)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <!-- Jurnal di tanggal terpilih -->
+        <div class="calendar-selected-journals" id="calendarSelectedJournals" style="display:none;">
+          <h3 class="section-title" id="calendarSelectedDate"></h3>
+          <div class="journal-grid" id="calendarJournalList"></div>
+        </div>
+
+      </section>
+
+      <!-- ════ VIEW: MOOD TRACKER ════ -->
+      <section class="view" id="view-mood">
+
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">😊 Mood Tracker</h1>
+            <p class="view-subtitle">Visualisasi perasaanmu dari waktu ke waktu</p>
+          </div>
+        </div>
+
+        <div class="mood-stats-grid" id="moodStatsGrid"></div>
+
+        <div class="chart-section">
+          <h2 class="section-title">Distribusi Mood</h2>
+          <div class="chart-container">
+            <canvas id="moodChart" width="700" height="300"></canvas>
+            <p class="chart-empty" id="chartEmpty" style="display:none;">Belum cukup data untuk ditampilkan.</p>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <h2 class="section-title">Riwayat Mood (7 Hari Terakhir)</h2>
+          <div class="mood-timeline" id="moodTimeline"></div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-brand">© 2025 <strong>MyJournal</strong> – Ruang ceritamu</span>
+      <span class="footer-storage" id="footerStorage">0 jurnal tersimpan di perangkat ini</span>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════ MODAL DETAIL ═══════════════════ -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" id="journalModal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-content" id="modalContent"></div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="modalEditBtn" onclick="editFromModal()">
+          ✏️ Edit Jurnal
+        </button>
+        <button class="btn-danger" id="modalDeleteBtn" onclick="deleteFromModal()">
+          🗑️ Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ TOAST NOTIFICATION ═══════════════════ -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
